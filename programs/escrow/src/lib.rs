@@ -2,9 +2,11 @@ use anchor_lang::prelude::*;
 
 pub mod instructions;
 pub mod state;
+pub mod errors;
 
 pub use instructions::*;
 pub use state::*;
+pub use errors::*;
 
 declare_id!("L2jAefCrkitnjkkLv1JS8aB4fM2VQdKTDw8hX2Xh5TS");
 

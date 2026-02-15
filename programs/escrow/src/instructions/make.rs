@@ -1,6 +1,7 @@
 use anchor_lang::prelude::*;
 
 use crate::state::Escrow;
+use crate::errors::EscrowError;
 use anchor_spl::{
     associated_token::AssociatedToken,
     token_interface::{transfer_checked, Mint, TokenAccount, TokenInterface, TransferChecked},
@@ -50,6 +51,8 @@ pub struct Make<'info> {
 
 impl<'info> Make<'info> {
     pub fn init_escrow(&mut self, seed: u64, receive: u64, bumps: &MakeBumps) -> Result<()> {
+        require!(receive > 0, EscrowError::InvalidAmount);
+        
         self.escrow.set_inner(Escrow {
             seed,
             maker: self.maker.key(),
@@ -62,6 +65,8 @@ impl<'info> Make<'info> {
     }
 
     pub fn deposit(&mut self, deposit: u64) -> Result<()> {
+        require!(deposit > 0, EscrowError::InvalidAmount);
+        
         let tranfer_accounts = TransferChecked {
             from: self.maker_ata_a.to_account_info(),
             mint: self.mint_a.to_account_info(),
